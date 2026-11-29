@@ -1,60 +1,75 @@
-# RAG Project
-user [pdf]--> chat [pdf]
-user [query] --> Embedding [vectors] --> save it [vector database]
-pdf [docs] --> Embedding [vectors] --> save it [vector database]
-model [similarity_best_mactch]
-context [query + retrieved text] --> llm model --> generate response
+# 📄 RAG App with Gemini and ChromaDB
 
-# Features
-pdf ingestion (text extract)
-embedding generation for document content
-vector database to store document embedding
-context aware retrieval for user query
-prompt-based response generation
+A Retrieval-Augmented Generation (RAG) app. Upload a PDF, ask questions about it, and get answers grounded in the document's content.
 
-## How to use the repo?
-1- Clone repo on yiur computer
-2- Copy content of `.env.example` to your own `.env` file:
-```cp .env.example .env```
+## ✨ Features
 
-## Issues
-[Task] create pdf_utils file
-- Description:
-    1) extract text from pdf
-    2) chunking
+- PDF ingestion (text extraction + chunking)
+- Embedding generation for document content
+- Vector database (ChromaDB) to store document embeddings
+- Context-aware retrieval for user queries
+- Prompt-based response generation with Gemini
+- Simple Streamlit UI
 
-[Task] Create embedding.py file
-- Description
-    1) load embedding model
-    2) text --> vectors
+## 🧠 How it works
 
-[Task] create vector database file
-- Description:
-    - Create client
-    - create collection
-    - add docs embedding vectors to the database
-Database[chromadb]
+```mermaid
+flowchart LR
+    A[PDF] --> B[Extract text and chunk]
+    B --> C[Embedding model]
+    C --> D[(Vector DB)]
+    Q[User query] --> E[Embedding model]
+    E --> F[Similarity search]
+    D --> F
+    F --> G[Context: query + retrieved text]
+    G --> H[Gemini LLM]
+    H --> I[Answer]
+```
 
-[Task] create llm file
-- Use Gemini API
+1. The PDF is split into chunks, embedded, and stored in the vector database.
+2. The user's question is embedded and matched against the stored chunks.
+3. The best matches are combined with the question into a prompt.
+4. The LLM generates an answer from that context.
 
-[Task] Create best prompt
-- use prompt engineering techniques
+## 📁 Project structure
 
-[Task] Create App
-- Use streamlit
+```
+RAG_App/
+├── Modules/
+│   ├── pdf_utils.py    # text extraction + chunking
+│   ├── embedding.py    # embedding model, text -> vectors
+│   ├── vectordb.py     # ChromaDB client, collection, retrieval
+│   └── llm.py          # Gemini API calls
+├── Prompts/
+│   └── prompt.txt      # prompt template
+├── app.py              # Streamlit app
+├── .env.example
+├── requirements.txt
+└── README.md
+```
 
-## Project structure
-Modules/
-    __initi__.py
-    pdf_utils.py
-    embedding.py
-    llm.py
-    vectordb.py
+## 🚀 Getting started
 
-Prompts/
-    prompt.txt
+1. Clone the repo to your computer.
+2. Create your own `.env` file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+3. Add your Gemini API key to `.env`.
+4. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+5. Run the app:
+   ```bash
+   streamlit run app.py
+   ```
 
-.env
-README.md
-requiremnts.txt
+## ✅ Tasks
+
+- [ ] **`pdf_utils.py`**: extract text from PDF, chunking
+- [ ] **`embedding.py`**: load embedding model, convert text to vectors
+- [ ] **`vectordb.py`** (ChromaDB): create client, create collection, add document embeddings
+- [ ] **`llm.py`**: connect to the Gemini API
+- [ ] **`prompt.txt`**: write the best prompt using prompt engineering techniques
+- [ ] **`app.py`**: build the UI with Streamlit
