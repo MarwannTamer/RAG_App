@@ -7,7 +7,7 @@ genai.configure(api_key=os.getenv("GEMINI_AP_KEY"))
 gemini_model = genai.get("gemini-3.8-flash")
 
 def load_prompt():
-    with open("Prompts/prompt.txt",r) as f:
+    with open("Prompts/prompt.txt","r") as f:
         return f.read()
 
 PROMPT_TEMPLATE = load_prompt()
