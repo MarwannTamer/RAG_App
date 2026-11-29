@@ -1,6 +1,5 @@
 import chromadb
-from Modules.embedding import load_model
-
+from Modules.embedding.py import load_model
 embedding_model = load_model()
 
 def build_vectordb(chunks):
