@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 genai.configure(api_key=os.getenv("GEMINI_AP_KEY"))
-gemini_model = genai.get("gemini-3.8-flash")
+gemini_model = genai.GenerativeModel("gemini-flash-lite-latest")
 
 def load_prompt():
     with open("Prompts/prompt.txt","r") as f:
@@ -16,5 +16,5 @@ def ask_gemini(question,context):
         context=context,
         question=question
     )
-    response = gemini_model.generate_text(prompt)
+    response = gemini_model.generate_content(prompt)
     return response.text
